@@ -1,0 +1,10 @@
+{
+  "name": "veilforge-privacy-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based cryptography and steganography toolkit",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  }
+}
