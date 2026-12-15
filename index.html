@@ -41,11 +41,48 @@
         <p class="hint">AES-256-GCM · PBKDF2-SHA-256 · Random salt and IV · Authenticated decryption</p>
       </section>
       <section class="tool-view" id="view-hash">
-        <label for="hashInput">TEXT OR CONTENT TO HASH</label><textarea id="hashInput" rows="5" placeholder="Enter text to calculate its digest…"></textarea>
-        <div class="field"><label for="hashAlgo">DIGEST ALGORITHM</label><select id="hashAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
-        <div class="action-row"><button class="primary" id="hashRun">Generate digest <span>↗</span></button><button class="secondary" id="hashClear">Clear</button></div>
-        <div class="result-wrap"><div class="result-head"><label>HEX DIGEST</label><button class="text-btn" id="copyHash">COPY</button></div><pre id="hashOutput" class="output empty">Your digest will appear here.</pre></div>
-        <div class="drop-zone compact"><input id="hashFile" type="file"><span>＋</span><b>Or hash a file</b><small>Choose a local file — it is read in your browser only.</small></div>
+        <div class="hash-tabs" role="tablist" aria-label="Hash tools">
+          <button class="mode active" data-hash-tab="generate">Generate</button><button class="mode" data-hash-tab="compare">Compare</button><button class="mode" data-hash-tab="integrity">Integrity</button><button class="mode" data-hash-tab="hmac">HMAC</button><button class="mode" data-hash-tab="batch">Batch</button><button class="mode" data-hash-tab="identify">Identify</button>
+        </div>
+        <div class="hash-view active" id="hash-generate">
+          <label for="hashInput">TEXT TO HASH</label><textarea id="hashInput" rows="4" placeholder="Enter text to calculate one or more digests…"></textarea>
+          <div class="field"><label>ALGORITHMS</label><div class="algorithm-grid"><label><input type="checkbox" name="hashAlgo" value="SHA-256" checked> SHA-256</label><label><input type="checkbox" name="hashAlgo" value="SHA-384"> SHA-384</label><label><input type="checkbox" name="hashAlgo" value="SHA-512"> SHA-512</label></div></div>
+          <div class="action-row"><button class="primary" id="hashRun">Generate hashes <span>↗</span></button><button class="secondary" id="hashClear">Clear</button></div>
+          <div class="drop-zone compact"><input id="hashFile" type="file"><span>＋</span><b>Or hash a local file</b><small>Selected algorithms are applied to the file in your browser.</small></div>
+          <div class="result-wrap"><div class="result-head"><label>HASH RESULTS</label><div><button class="text-btn" id="copyHash">COPY</button><button class="text-btn" id="exportHash">EXPORT</button></div></div><pre id="hashOutput" class="output empty">Your digest results will appear here.</pre></div>
+        </div>
+        <div class="hash-view" id="hash-compare">
+          <label for="compareHashA">HASH VALUE A</label><textarea id="compareHashA" rows="2" placeholder="Paste the first hash…"></textarea>
+          <label for="compareHashB">HASH VALUE B</label><textarea id="compareHashB" rows="2" placeholder="Paste the second hash…"></textarea>
+          <div class="action-row"><button class="primary" id="compareRun">Compare hashes <span>↗</span></button></div><pre id="compareOutput" class="output empty">Comparison result will appear here.</pre>
+        </div>
+        <div class="hash-view" id="hash-integrity">
+          <label for="integrityFile">FILE TO VERIFY</label><input id="integrityFile" type="file">
+          <label for="integrityExpected">EXPECTED HASH</label><textarea id="integrityExpected" rows="2" placeholder="Paste a trusted reference hash…"></textarea>
+          <div class="field"><label for="integrityAlgo">ALGORITHM</label><select id="integrityAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
+          <div class="action-row"><button class="primary" id="integrityRun">Verify integrity <span>↗</span></button></div><pre id="integrityOutput" class="output empty">Choose a file and provide its trusted reference hash.</pre>
+          <p class="hint">Integrity verification is meaningful only when the expected hash comes from a trusted, independent source.</p>
+        </div>
+        <div class="hash-view" id="hash-hmac">
+          <label for="hmacMessage">MESSAGE</label><textarea id="hmacMessage" rows="3" placeholder="Message to authenticate…"></textarea>
+          <label for="hmacSecret">SECRET KEY</label><input id="hmacSecret" type="password" autocomplete="off" placeholder="Enter a private key">
+          <div class="field"><label for="hmacAlgo">HMAC ALGORITHM</label><select id="hmacAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
+          <div class="action-row"><button class="primary" id="hmacGenerate">Generate HMAC <span>↗</span></button><button class="secondary" id="hmacVerify">Verify HMAC</button></div>
+          <label for="hmacExpected">EXPECTED HMAC (FOR VERIFICATION)</label><textarea id="hmacExpected" rows="2" placeholder="Paste expected HMAC to verify…"></textarea>
+          <div class="result-wrap"><div class="result-head"><label>HMAC RESULT</label><button class="text-btn" id="copyHmac">COPY</button></div><pre id="hmacOutput" class="output empty">HMAC output will appear here.</pre></div>
+          <p class="hint">HMAC uses a shared secret key. Keep it private; a plain hash is not a substitute for HMAC.</p>
+        </div>
+        <div class="hash-view" id="hash-batch">
+          <label for="batchFiles">SELECT MULTIPLE FILES</label><input id="batchFiles" type="file" multiple>
+          <div class="field"><label for="batchAlgo">ALGORITHM</label><select id="batchAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
+          <div class="action-row"><button class="primary" id="batchRun">Hash selected files <span>↗</span></button><button class="secondary" id="batchExport">Export CSV</button></div>
+          <pre id="batchOutput" class="output empty">Select two or more files to create a batch report.</pre>
+        </div>
+        <div class="hash-view" id="hash-identify">
+          <label for="identifyInput">HASH TO IDENTIFY</label><textarea id="identifyInput" rows="3" placeholder="Paste a hexadecimal hash…"></textarea>
+          <div class="action-row"><button class="primary" id="identifyRun">Suggest format <span>↗</span></button></div><pre id="identifyOutput" class="output empty">Suggestions will appear here.</pre>
+          <p class="hint">Identification is heuristic. Different algorithms can produce the same digest length, so results are not definitive.</p>
+        </div>
       </section>
       <section class="tool-view" id="view-stego">
         <div class="mode-switch"><button class="mode active" data-stegomode="hide">Hide a message</button><button class="mode" data-stegomode="reveal">Reveal a message</button></div>
