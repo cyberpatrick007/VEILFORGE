@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><meta name="description" content="VEILFORGE — private, browser-based cryptography and steganography workspace.">
+  <title>VEILFORGE — Privacy Lab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="VEILFORGE home"><span class="brand-mark">V<span>·</span></span><span>VEILFORGE<small>PRIVACY LAB</small></span></a>
+  <nav><a href="#workspace" class="active">Workspace</a><a href="#capabilities">Capabilities</a><a href="#security">Security</a></nav>
+  <div class="top-actions"><span class="local-pill"><i></i> LOCAL PROCESSING</span><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL PRIVACY TOOLKIT <span class="version">V 1.0</span></div>
+    <h1>Your data.<br><em>Your control.</em></h1>
+    <p class="hero-copy">A focused workspace for protecting information, verifying integrity, and concealing messages inside images. No account. No uploads. No server-side processing.</p>
+    <div class="hero-meta"><span>01 / ENCRYPTION</span><span>02 / INTEGRITY</span><span>03 / STEGANOGRAPHY</span></div>
+  </section>
+  <section id="workspace" class="workspace">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE TOOLS</div>
+      <button class="nav-item selected" data-tab="cipher"><span class="nav-icon">⌘</span><span><b>Text vault</b><small>Encrypt & decrypt</small></span><kbd>01</kbd></button>
+      <button class="nav-item" data-tab="hash"><span class="nav-icon">#</span><span><b>Hash studio</b><small>Generate digests</small></span><kbd>02</kbd></button>
+      <button class="nav-item" data-tab="stego"><span class="nav-icon">▧</span><span><b>Image conceal</b><small>Hide & reveal text</small></span><kbd>03</kbd></button>
+      <button class="nav-item" data-tab="encode"><span class="nav-icon">⇄</span><span><b>Encoding lab</b><small>Text transformations</small></span><kbd>04</kbd></button>
+      <div class="sidebar-note"><span class="shield">◇</span><b>Private by design</b><p>Operations run inside your browser using the Web Crypto API and Canvas.</p></div>
+    </aside>
+    <div class="tool-panel">
+      <div class="panel-top"><div><div class="panel-kicker" id="panelKicker">ENCRYPTION / DECRYPTION</div><h2 id="panelTitle">Text vault</h2><p id="panelDesc">Protect a message with authenticated AES-256-GCM encryption.</p></div><span class="secure-tag">● SESSION READY</span></div>
+      <section class="tool-view active" id="view-cipher">
+        <div class="mode-switch"><button class="mode active" data-mode="encrypt">Encrypt message</button><button class="mode" data-mode="decrypt">Decrypt message</button></div>
+        <label for="cipherInput" id="cipherInputLabel">MESSAGE TO PROTECT</label><textarea id="cipherInput" rows="5" placeholder="Write or paste your message here…"></textarea>
+        <div class="field-row"><div class="field grow"><label for="passphrase">PASSPHRASE</label><input id="passphrase" type="password" autocomplete="new-password" placeholder="Use a strong, unique passphrase"><small>Minimum 8 characters. Never share your passphrase.</small></div><button class="reveal-btn" id="togglePass">SHOW</button></div>
+        <div class="action-row"><button class="primary" id="cipherRun">Encrypt message <span>↗</span></button><button class="secondary" id="cipherClear">Clear</button></div>
+        <div class="result-wrap"><div class="result-head"><label id="cipherResultLabel">OUTPUT</label><button class="text-btn" id="copyCipher">COPY</button></div><pre id="cipherOutput" class="output empty">Your result will appear here.</pre></div>
+        <p class="hint">AES-256-GCM · PBKDF2-SHA-256 · Random salt and IV · Authenticated decryption</p>
+      </section>
+      <section class="tool-view" id="view-hash">
+        <label for="hashInput">TEXT OR CONTENT TO HASH</label><textarea id="hashInput" rows="5" placeholder="Enter text to calculate its digest…"></textarea>
+        <div class="field"><label for="hashAlgo">DIGEST ALGORITHM</label><select id="hashAlgo"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
+        <div class="action-row"><button class="primary" id="hashRun">Generate digest <span>↗</span></button><button class="secondary" id="hashClear">Clear</button></div>
+        <div class="result-wrap"><div class="result-head"><label>HEX DIGEST</label><button class="text-btn" id="copyHash">COPY</button></div><pre id="hashOutput" class="output empty">Your digest will appear here.</pre></div>
+        <div class="drop-zone compact"><input id="hashFile" type="file"><span>＋</span><b>Or hash a file</b><small>Choose a local file — it is read in your browser only.</small></div>
+      </section>
+      <section class="tool-view" id="view-stego">
+        <div class="mode-switch"><button class="mode active" data-stegomode="hide">Hide a message</button><button class="mode" data-stegomode="reveal">Reveal a message</button></div>
+        <div class="drop-zone" id="imageDrop"><input id="stegoImage" type="file" accept="image/png,image/jpeg,image/webp"><span>▧</span><b>Choose an image</b><small>PNG, JPEG or WebP · Processed locally</small><em id="imageName">No image selected</em></div>
+        <div id="hideFields"><label for="stegoMessage">MESSAGE TO HIDE</label><textarea id="stegoMessage" rows="3" placeholder="Enter the text you want to conceal…"></textarea><p class="hint">The output is a PNG image. Keep the original image separately.</p></div>
+        <div class="action-row"><button class="primary" id="stegoRun">Hide message <span>↗</span></button><button class="secondary" id="stegoClear">Reset</button></div>
+        <div class="result-wrap"><div class="result-head"><label>RESULT</label><button class="text-btn" id="downloadStego" disabled>DOWNLOAD PNG</button></div><pre id="stegoOutput" class="output empty">Select an image to begin.</pre><canvas id="stegoCanvas" hidden></canvas></div>
+      </section>
+      <section class="tool-view" id="view-encode">
+        <label for="encodeInput">INPUT TEXT</label><textarea id="encodeInput" rows="5" placeholder="Enter text to encode or decode…"></textarea>
+        <div class="field"><label for="encodeMode">TRANSFORMATION</label><select id="encodeMode"><option value="b64e">Base64 encode</option><option value="b64d">Base64 decode</option><option value="urle">URL encode</option><option value="urld">URL decode</option><option value="hex">UTF-8 to Hex</option><option value="unhex">Hex to UTF-8</option></select></div>
+        <div class="action-row"><button class="primary" id="encodeRun">Transform <span>↗</span></button><button class="secondary" id="encodeClear">Clear</button></div>
+        <div class="result-wrap"><div class="result-head"><label>OUTPUT</label><button class="text-btn" id="copyEncode">COPY</button></div><pre id="encodeOutput" class="output empty">Your result will appear here.</pre></div>
+        <p class="hint">Encoding is not encryption. Do not use Base64, URL encoding, or Hex to protect secrets.</p>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="capabilities" class="capabilities"><div class="section-heading"><span>BUILT FOR PRACTICAL WORK</span><h2>Four tools. One private workspace.</h2></div><div class="cap-grid">
+    <article><span>01</span><h3>Authenticated encryption</h3><p>AES-256-GCM with a fresh salt and IV for every encryption operation.</p></article>
+    <article><span>02</span><h3>Integrity checks</h3><p>SHA-256, SHA-384 and SHA-512 digests for text or local files.</p></article>
+    <article><span>03</span><h3>Image steganography</h3><p>LSB message hiding and extraction using a lossless PNG output.</p></article>
+    <article><span>04</span><h3>Encoding utilities</h3><p>Base64, URL and hexadecimal transformations for data handling.</p></article>
+  </div></section>
+  <section id="security" class="security"><div><span class="section-kicker">SECURITY MODEL</span><h2>Designed to stay<br>on your device.</h2></div><p>VEILFORGE uses browser-native cryptography and image processing. It does not send your text, passphrase, or images to an application server. For best results, use a modern browser over HTTPS. This is an educational utility, not a substitute for a reviewed security product.</p></section>
+</main>
+<footer><a class="brand small-brand" href="#"><span class="brand-mark">V<span>·</span></span><span>VEILFORGE<small>PRIVACY LAB</small></span></a><span>BUILT FOR LEARNING · OPERATIONS STAY LOCAL</span><span>© 2026 VEILFORGE</span></footer>
+<script src="app.js"></script>
+</body></html>
